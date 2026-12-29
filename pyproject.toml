@@ -11,4 +11,5 @@ dependencies = [
     "langchain-openai>=1.8.11",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.5",
+    "tavily-python>=0.8.5",
 ]
