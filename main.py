@@ -4,18 +4,25 @@ from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
 
+from config.AppConfig import settings as app_settings
+
 load_dotenv()
+
+# set environment variables for FreeAI API key and base URL
+# os.environ["FREEAI_API_KEY"] = "test_freeai_api_key"
 
 
 def main():
-    print("Hello World!")
+    print("Starting the LangChain course example with FreeAI model...")
 
     # Check if the environment variable is set
     # print(os.environ.get("FREEAI_API_KEY"))
-    FREEAI_API_KEY = os.getenv(
-        "FREEAI_API_KEY", "sk-YOUR_FREEAI_KEY"
-    )  # or the exact key FreeAI gives you
-    FREEAI_BASE_URL = "https://www.freeai.com/api/v1"
+
+    # Get the value of the environment variable
+    # FREEAI_API_KEY = os.getenv("FREEAI_API_KEY")
+    # FREEAI_BASE_URL = os.getenv("FREEAI_BASE_URL", "https://www.freeai.com/api/v1")
+    FREEAI_API_KEY = app_settings.FREEAI_API_KEY
+    FREEAI_BASE_URL = app_settings.FREEAI_BASE_URL
 
     person_information = """
         Elon Reeve Musk (born June 28, 1971) is an industrialist.
@@ -57,7 +64,9 @@ def main():
     # Chain is a runnable object that can be called with the input variables and will return the output.
     response = chain.invoke({"person_information": person_information})
     # print(response)
-    print(response.content)  # response is an object of type LLMResult which has an attribute output_text that contains the generated text.
+    print(
+        response.content
+    )  # response is an object of type LLMResult which has an attribute output_text that contains the generated text.
 
 
 if __name__ == "__main__":
