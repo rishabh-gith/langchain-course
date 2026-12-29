@@ -3,11 +3,16 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# C extensions
-*.so
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
 
 # Distribution / packaging
-.Python
 build/
 develop-eggs/
 dist/
@@ -21,29 +26,32 @@ sdist/
 var/
 wheels/
 *.egg-info/
+.installed.cfg
 *.egg
 
-# Virtual environments
-.env
-.venv
-env/
-venv/
-ENV/
+# Testing & coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.pytest_cache/
 
-# IDE
-.vscode/
-.idea/
-.claude/
-*.swp
-*.swo
-*~
+# Linters & type checkers
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
 
 # Jupyter Notebook
 .ipynb_checkpoints
 
-# dotenv
-*.env
-
-# OS
+# IDEs & OS files
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
